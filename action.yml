@@ -1,0 +1,36 @@
+name: 'Why Did It Fail'
+description: 'AI-powered test failure diagnosis using GitHub Copilot'
+author: 'Secuis'
+
+branding:
+  icon: 'alert-circle'
+  color: 'red'
+
+inputs:
+  reports-dir:
+    description: 'Directory containing Mochawesome JSON reports'
+    required: false
+    default: 'cypress/reports'
+  github-token:
+    description: 'GitHub token for Copilot API access'
+    required: true
+  output-file:
+    description: 'Path to write the analysis markdown file'
+    required: false
+    default: 'failure-analysis.md'
+  use-fallback:
+    description: 'Use pattern-based fallback if AI is unavailable'
+    required: false
+    default: 'true'
+
+outputs:
+  analysis:
+    description: 'The failure analysis in markdown format'
+  failures-count:
+    description: 'Number of failures detected'
+  has-failures:
+    description: 'Whether any failures were detected'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
